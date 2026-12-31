@@ -400,7 +400,52 @@ dialog{border:0;padding:34px;width:min(92%,550px);border-radius:16px;color:#2424
 .career h3{font-size:clamp(21px,2vw,36px);margin:0;letter-spacing:-.05em;word-break:keep-all}
 .career p{font-size:16px;color:#555;line-height:1.8;word-break:keep-all;margin:12px 0 0}
 @media(max-width:800px){.career{margin-top:42px}.career li{display:block;padding-left:34px}.career li:before,.career li:after{left:7px;top:20px}.career h3{margin-top:14px}.career li>div{padding-bottom:40px}.career p{font-size:15px}}
-dialog p{white-space:pre-line}dialog a[hidden]{display:none}.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:24px;margin:60px 0 0}.skills div{border-top:1px solid #999;padding-top:20px}.skills b{font:600 22px Arial}.skills p{font:15px/1.8 Arial;color:#555;word-break:keep-all}.career p{word-break:keep-all}dialog{max-height:85dvh;overflow:auto}</style>
+dialog p{white-space:pre-line}dialog a[hidden]{display:none}.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:24px;margin:60px 0 0}.skills div{border-top:1px solid #999;padding-top:20px}.skills b{font:600 22px Arial}.skills p{font:15px/1.8 Arial;color:#555;word-break:keep-all}.career p{word-break:keep-all}dialog{max-height:85dvh;overflow:auto}.archive button,dialog button{width:auto;height:auto;border:0;border-radius:0;float:none;background:none;color:inherit;font:inherit;cursor:pointer}
+.tools,.rail,.end,.controls{display:flex;align-items:center;gap:8px}
+.tools{padding-bottom:13px;flex-wrap:wrap}
+.tools button,.controls button,.end button,.rail button{border-radius:40px;padding:9px 15px;background:#eee;color:#333}
+.tools button[aria-pressed=true],.end button:last-child,.controls button:hover{background:#222;color:white}
+#yr{margin-left:auto;border:none;background:white;color:#444;padding:7px;font-size:14px}
+#num{font:13px monospace;color:#777}
+#list{border-top:1px solid #777}
+.archive .item,.archive .group{display:flex;align-items:center;width:100%;border-bottom:1px solid #dedede;text-align:left;min-height:clamp(44px,calc((88svh - 70px)/13),76px);gap:12px;padding:6px 9px;transition:.25s}
+.archive .item:hover,.archive .group:hover{background:#f3f3f1;padding-left:18px}
+.archive .item b{font-size:clamp(15px,1.32vw,23px);font-weight:500;letter-spacing:-.045em;word-break:keep-all}
+.archive small{width:auto;color:#888;font:12px monospace}
+.item span,.group span{margin-left:auto;font-size:12px;color:#666}.item time{font:12px monospace}
+.item i{margin:0;flex-basis:32px}.item i:before{width:30px}
+.archive .group{min-height:clamp(74px,14svh,160px);font:normal clamp(24px,2.75vw,52px) 'Times New Roman';letter-spacing:-.05em}
+.group span{letter-spacing:0;font-family:Arial}.group b{font-weight:400}.archive .group[aria-expanded=true]{background:#f3f3f1}
+body:has(dialog[open]){overflow:hidden}
+#detail{inset:0;width:100%;height:100dvh;max-width:none;max-height:none;border-radius:0;padding:0;overscroll-behavior:contain}
+#detail[open]{animation:lift .46s cubic-bezier(.2,.75,.2,1)}
+#detail.drawer{width:min(58%,880px);margin:0 0 0 auto;animation-name:slideIn}
+#detail.drawer::backdrop{background:#1111;backdrop-filter:none}
+@keyframes lift{from{transform:translateY(100%)}}@keyframes slideIn{from{transform:translateX(100%)}}
+.rail{position:sticky;top:0;z-index:2;background:white;border-bottom:1px solid #ddd;padding:14px 5%;justify-content:space-between;font:13px monospace}
+.case{width:90%;margin:5vh auto;max-width:1450px;display:grid;grid-template-columns:36% 58%;gap:6%;align-items:start}
+.drawer .case{display:block}
+.case h2{font:500 clamp(32px,4vw,72px)/1.15 Arial;letter-spacing:-.06em;margin:14px 0 30px;word-break:keep-all}
+.drawer h2{font-size:36px}.case p{margin:0 0 20px}
+.end{margin:0 auto 30px;width:90%;justify-content:space-between;border-top:1px solid #ccc;padding:18px 0}
+.case a{display:inline-flex;border-bottom:1px solid #333;margin-bottom:24px}
+.stage{background:#ededea;padding:6%;border-radius:8px;overflow:hidden}
+.stage small,.case small{width:auto;font:12px monospace;letter-spacing:.02em}
+.controls{margin:14px 0;flex-wrap:wrap}
+.demo,.mock{background:white;padding:6%;margin:20px auto 0;box-shadow:0 12px 26px #0001;border-radius:8px}
+.table{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:18px 6px;align-items:center;text-align:center}.table select{min-width:0;background:white;color:black;border:1px solid #ddd;padding:7px 0}
+.mock{transition:width .4s;width:100%}.mock.phone{width:min(230px,90%)}.mock.phone .tiles{grid-template-columns:1fr}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tiles div{background:#eee;padding:16px 5px;text-align:center;font-size:12px}
+.hero8{padding:15% 6%;margin:14px 0;background:linear-gradient(125deg,#161616,#999);color:white;font:italic clamp(24px,3vw,50px) Georgia}
+#extra{width:min(90%,850px);max-height:88dvh}#extra>button{float:right;font-size:22px}#extra pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:20px;background:#eee}
+.split{position:relative;overflow:hidden;margin-top:16px}.split svg{display:block;width:100%}.split svg+svg{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos,50%))}
+.split:after{content:"";position:absolute;left:var(--pos,50%);top:0;height:100%;border-left:2px solid #fff}
+.stage input{width:100%;accent-color:#333}.sheet{padding:9%;background:white;margin-top:18px;min-height:220px}.sheet h3{font:italic 36px Georgia;margin:0 0 24px}
+@media(max-width:900px){#detail.drawer{width:100%;animation-name:lift}.case{display:block}.case h2{font-size:30px}.item span,.group span{display:none}.item time,.archive .group b{margin-left:auto}.archive .item{gap:8px;min-height:48px;padding:6px 4px}.tools{gap:3px}.tools button{padding:9px 10px;font-size:13px}.archive .group{min-height:80px}.rail{font-size:11px}.controls button{padding:8px 11px}.stage{padding:4%}.table{font-size:12px}.item i{flex-basis:20px}.item i:before{width:20px}}
+
+.archive .item{min-height:clamp(42px,calc((88svh - 132px)/13),76px)}
+@media(max-width:800px){.archive .item{min-height:48px}.rail{font-size:10px;gap:3px}.rail button{padding:9px}}
+</style>
 
 </head>
 
@@ -410,13 +455,7 @@ dialog p{white-space:pre-line}dialog a[hidden]{display:none}.skills{display:grid
         <section><canvas aria-hidden="true"></canvas>
             <h1 lang="en">Design,<br>code <em>&amp;</em><br><em>commerce.</em></h1>
         </section>
-        <div class="archive">
-            <div class="years" role="group" aria-label="연도 선택" hidden><span id="count" role="status"></span></div>
-            <nav aria-label="업무 바로가기">
-                <p id="empty" hidden></p>
-            </nav>
-        </div>
-    </main>
+        <div class="archive"><div class="tools"><span style="font:12px monospace;letter-spacing:.08em">PROJECTS</span><select aria-label="연도" id="yr"><option value="">전체 연도</option><option>2026</option><option>2025</option><option>2024</option></select><span id="num" role="status"></span></div><div id="list"></div></div></main>
     <aside id="about"><div class="label">01 / About <a href="#top">Back to top ↑</a></div>
 <div class="bio"><h2>About <em>me.</em></h2><div><h3>이재하 · Richard</h3>
 <p>글로벌 온라인 스토어를 디자인하고 Shopify로 구현합니다. 고객이 제품을 찾고 비교하는 과정과 운영팀이 정보를 관리하는 방식을 함께 설계합니다.</p>
@@ -427,9 +466,8 @@ dialog p{white-space:pre-line}dialog a[hidden]{display:none}.skills{display:grid
 <li><time datetime="2026">2026</time><div><h3>제품 비교 페이지 개발과 AI 검색 분석</h3><p>고객이 모델별 사양을 한눈에 비교할 수 있도록 페이지를 개발했습니다. 미국과 독일에서는 AI 답변에 쿠빙스가 얼마나 자주 등장하고 공식 사이트가 출처로 인용되는지 분석했습니다.</p></div></li>
 </ol><div class="skills" aria-label="Expertise"><div><b>Web design</b><p>제품 촬영과 이미지 보정부터 모바일 상세페이지, 프로모션 배너까지 제작합니다.</p></div><div><b>Shopify development</b><p>Liquid와 JavaScript로 제품 비교표, 리뷰 카드, 레시피 검색 기능을 구현합니다.</p></div><div><b>Search &amp; data</b><p>Search Console로 검색 유입을 살피고, AI 답변에서 브랜드 언급과 공식 출처 인용을 구분해 분석합니다.</p></div></div></aside>
 <aside id="contents"><div class="label">02 / Contents <a href="#top">Back to top ↑</a></div><h2>Field <em>notes.</em></h2><div class="stories"></div></aside>
-<dialog><button aria-label="닫기">×</button><small></small><h3></h3><p></p><a target="_blank" rel="noopener">사이트 보기 ↗</a></dialog>
-<footer>© 2026 JAeHA PORTFOLIO<span>Design　·　Commerce　·　Content　·　Data</span></footer>
-    <script>
+<dialog id="detail" aria-label="프로젝트 상세"></dialog><dialog id="extra" aria-label="확대 보기"><button aria-label="닫기">×</button><div id="large"></div></dialog><footer>© 2026 JAeHA PORTFOLIO<span>Design　·　Commerce　·　Content　·　Data</span></footer>
+<script>
         const c = document.querySelector('canvas'), ctx = c.getContext('2d'), btn = document.querySelector('button');
         let phase = 0, target = 0, state = 0, paused = matchMedia('(prefers-reduced-motion: reduce)').matches, frame;
         function draw() {
@@ -450,53 +488,66 @@ dialog p{white-space:pre-line}dialog a[hidden]{display:none}.skills{display:grid
         btn.onclick = () => { paused = !paused; sync() }; sync();
         // 링크의 data-year 값을 바꾸면 해당 연도 버튼이 자동으로 생깁니다.
         const archive=[[2026, "Shopify", "제품 비교 페이지", "비슷한 모델의 호퍼 용량과 투입구 크기를 한눈에 비교할 수 있을까?\n\n약 30개 제품의 사양을 확인하고 단위를 맞춰 Shopify 메타필드에 입력했습니다. 선택한 모델의 정보를 불러오는 Liquid 섹션을 개발했습니다.\n\n같은 화면에서 드롭다운으로 모델을 바꾸고, 동일한 항목을 행별로 비교할 수 있습니다.", null, "https://kuvings.com/pages/compare"], [2026, "Data", "AI 가시성 대시보드", "AI가 쿠빙스를 추천할 때 공식 사이트도 출처로 사용할까?\n\n미국과 독일에서 표준 질문 10개로 상반기 6회 조사했습니다. ChatGPT와 Gemini의 답변을 브랜드 언급과 공식 사이트 인용으로 나눴습니다.\n\n국가와 서비스별 월간 추이를 비교하는 HTML 대시보드를 만들고, 미국 신제품 조사에서는 응답 200건을 별도로 분석했습니다.", null], [2026, "Research", "고객지원 챗봇 검증", "상담원에게 연결되기 전에 고객이 스스로 해결할 수 있는 문의는 무엇일까?\n\n미주지사 Zendesk 챗봇에 일반 질문과 FAQ를 입력해 두 차례 검증했습니다. 답변이 유효한 경우와 대화 안에서 해결된 경우를 구분했습니다.\n\n2차 FAQ 83건 중 직접 해결된 48건과 추가 안내가 필요한 사례를 구분해 영문 보고서로 전달했습니다.", null], [2026, "Commerce", "일본 아마존 브랜드 콘텐츠", "프라임데이 방문자가 제품과 브랜드를 함께 살펴볼 수 있도록 상품 정보를 정비했습니다.\n\nAUTO6와 AUTO10 상세페이지를 제작하고 REVO830의 사양과 제품 표기를 검수했습니다.\n\n고화질 썸네일을 적용하고 브랜드 스토리를 작성해 상품 페이지에 연결했습니다.", null], [2026, "Design", "상업용 주서 촬영과 합성", "상업용 주서 네 모델의 형태와 소재가 드러나는 제품 이미지를 준비했습니다.\n\nCS520, CS600, CS700, CS800 촬영을 지원하고 실제 촬영본에 AI로 만든 배경을 합성했습니다.\n\n제품별로 보정본을 분류해 국내외 디자인 작업에 다시 쓸 수 있도록 공유했습니다.", null], [2025, "Shopify", "몽골 스토어 리뉴얼", "오래된 사이트의 메뉴와 콘텐츠를 새 테마에 맞게 다시 설계했습니다.\n\n사이트맵을 작성하고 브랜드 소개를 포함한 24개 페이지를 개편했습니다. 블로그 64건을 옮기고 제품별 이미지와 사양을 정리했습니다.\n\nAUTO10과 REVO830 등 제품 등록을 마친 뒤 6월 23일 현지 대리점에 인계하고 몽골어 번역을 요청했습니다.", null], [2025, "Shopify", "네덜란드 스토어 구축", "네덜란드 시장을 위한 Shopify 스토어 구축에 참여했습니다.\n\nAUTO10S 등 4개 모델을 등록하고 제품과 부품 상세페이지, 결제수단 안내를 만들었습니다.\n\n깨진 링크와 리디렉션을 수정하고 CSS로 리뷰 탭 위치를 조정했습니다. 오픈 후 Search Console로 개선할 페이지를 조사했습니다.", null, "https://kuvings.nl/"], [2025, "UX", "태국 사용법과 레시피 검색", "구매한 제품의 세척법과 원하는 레시피를 어떻게 더 쉽게 찾을 수 있을까?\n\n모델별 사용법과 세척법을 한 페이지에 모으고 레시피에 검색 기능을 추가했습니다.\n\n영어 사용법 페이지를 활성화하고 태국어와 영어 화면에서 각 언어에 맞는 카테고리만 표시하도록 코드를 수정했습니다.", null], [2025, "SEO", "해외 자사몰 AI 검색 대응", "국가별 운영팀이 같은 기준으로 브랜드 정보를 관리할 수 있도록 작업 절차를 정리했습니다.\n\nFAQ 구조화 데이터를 작성하고 본사 게시물의 작성자 표기를 Kuvings Official로 통일했습니다.\n\n직접 수정할 수 없는 스토어를 위해 매뉴얼을 작성하고 해외영업 신입사원에게 AI 검색 대응 방향을 교육했습니다.", null], [2025, "Content", "쿠빙스닷컴 한국어화", "제품 설명부터 레시피까지 한국어로 읽을 수 있도록 콘텐츠를 정비했습니다.\n\n1월 93건, 2월 863건으로 나누어 레시피 956건을 번역했습니다. 제품명과 영양 관련 용어의 표기를 맞췄습니다.\n\n한국어 전용 개인정보처리방침 페이지를 만들고 언어에 따라 하단 링크가 바뀌도록 구현했습니다.", null], [2024, "Shopify", "베트남 스토어 신규 구축", "현지 대리점이 운영할 Shopify 스토어를 처음부터 구성했습니다.\n\n테마 환경과 사이트맵을 설계하고 메인 화면, 제품 상세페이지, 블로그와 레시피를 구성했습니다.\n\n9월 12일 대리점에 전달한 뒤 REVO830을 등록하고 제품 비교 페이지를 추가했습니다.", null], [2024, "Creative", "AUTO10 PLUS 촬영 기획", "신제품 출시를 앞두고 메인 배너와 상품 목록에 쓸 이미지를 준비했습니다.\n\n외부 스튜디오 두 곳과 촬영을 조율하고 현장 준비부터 보정 요청과 최종본 확인까지 맡았습니다.\n\n미주지사에 호퍼 익스텐션 구성품 이미지 9장과 화이트 모델 합성·보정본 11장을 전달했습니다.", null], [2024, "Design", "글로벌 제품 이미지 표준화", "제품을 나란히 놓았을 때 색상과 구성품 차이가 잘 보이도록 이미지 형식을 맞췄습니다.\n\n쿠빙스닷컴의 색상별 썸네일 96종을 정리하고 제품별 구성품 자료를 수집했습니다.\n\n제품 30종의 전개도를 같은 형식으로 다시 제작해 사이트에 적용했습니다.", null]];
-const dialog=document.querySelector('dialog');
-dialog.querySelector('button').onclick=()=>dialog.close();
-for(const [year,type,title,description,color,url] of archive){
- const a=document.createElement('a');a.href='#project';a.dataset.year=year;a.setAttribute('aria-haspopup','dialog');
- a.innerHTML='<strong>'+title+'</strong><span>'+type+' / '+year+'</span><i aria-hidden="true"></i>';
- a.onclick=e=>{e.preventDefault();dialog.querySelector('small').textContent=type+' / '+year;dialog.querySelector('h3').textContent=title;dialog.querySelector('p').textContent=description;const link=dialog.querySelector('a');link.hidden=!url;if(url)link.href=url;else link.removeAttribute('href');dialog.showModal()};
- document.querySelector('nav').append(a)
+const $=q=>document.querySelector(q),detail=$('#detail'),extra=$('#extra'),list=$('#list');
+const groups=['E-Commerce','Web Design','Development','AI Creative','Strategy & Insights'];
+const labels=['자사몰 구축·운영','웹 콘텐츠 디자인','기능 개발','AI 이미지 합성','기획·분석'];
+const tags=[2,4,4,1,3,0,0,2,4,0,0,1,1];
+let expanded=-1,visible=[],year='';
+const pad=i=>String(i+1).padStart(2,'0');
+function row(i,k){
+ const b=document.createElement('button');b.className='item';b.innerHTML='<small>'+pad(k)+'</small><b>'+archive[i][2]+'</b><span></span><time>'+archive[i][0]+'</time><i aria-hidden="true"></i>';
+ b.onclick=()=>show(i);list.append(b)
 }
-const menu = document.querySelector('nav'), links = [...menu.querySelectorAll('a')];
-        const filters = document.querySelector('.years'), count = document.getElementById('count'), empty = document.getElementById('empty');
-        const yearOf = a => a.dataset.year || '2026';
-        const years = [...new Set([...links.map(yearOf)])].sort().reverse();
-        // 최신 연도부터 배치하고 같은 연도에서는 작성 순서를 유지합니다.
-        links.sort((a, b) => Number(yearOf(b)) - Number(yearOf(a)));
-        links.forEach((a, index) => {
-            if (!a.querySelector('small')) a.prepend(document.createElement('small'));
-            menu.insertBefore(a, empty);
-            a.onfocus = () => target = 0;
-            a.onmouseleave = a.onblur = () => target = 0;
-        });
+function render(){
+ list.replaceChildren();visible=archive.map((p,i)=>i).filter(i=>!year||archive[i][0]==year);
+ $('#num').textContent=visible.length+'개';
+ groups.forEach((name,k)=>{
+ const items=visible.filter(i=>tags[i]===k);if(!items.length)return;
+ const b=document.createElement('button');b.className='group';b.setAttribute('aria-expanded',expanded===k);
+ b.innerHTML='<small>'+pad(k)+'</small>'+name+'<span>'+labels[k]+'</span><b><small>'+items.length+'</small> '+(expanded===k?'−':'+')+'</b>';
+ b.onclick=()=>{expanded=expanded===k?-1:k;render();list.querySelectorAll('.group')[[...new Set(visible.map(i=>tags[i]))].sort().indexOf(k)].focus({preventScroll:true})};list.append(b);
+ if(expanded===k){items.forEach(row)}
+ })
+}
+$('#yr').onchange=e=>{year=e.target.value;render()};render();
+function pop(html){$('#large').innerHTML=html;extra.showModal()}
+function show(i){
+ const [date,type,title,desc,,url]=archive[i],k=tags[i],items=visible.includes(i)&&expanded===k?visible.filter(j=>tags[j]===k):[i];
+ detail.className=[2,4].includes(k)?'drawer':'fullscreen';
+ detail.innerHTML='<div class="rail">JAeHA　/　'+groups[k]+'<button id="exit">닫기 ×</button></div><div class="case"><div><small>'+date+'　/　'+type+'</small><h2>'+title+'</h2><p>'+desc+'</p>'+(url?'<a href="'+url+'" target="_blank" rel="noopener">사이트 방문 ↗</a>':'')+'</div><div><div class="stage"></div><div class="controls"></div></div></div><div class="end"></div>';
+ const art=$('.stage'),act=(name,fn,where='.controls')=>{const b=document.createElement('button');b.textContent=name;b.onclick=fn;$(where).append(b)};
+ $('#exit').onclick=()=>detail.close();
+ if(items.length===1)act("목록으로",()=>detail.close(),".end");if(items.length>1)[-1,1].forEach(d=>act(d<0?'← 이전 작업':'다음 작업 →',()=>show(items[(items.indexOf(i)+d+items.length)%items.length]),'.end'));
+ if(k<2){
+ art.innerHTML='<small>레이아웃 예시 · 실제 화면 미포함</small><div class="mock"><b>'+title+'</b><div class="hero8">'+(k?'Visual Story':'Online Store')+'</div><div class="tiles">'+(k?['콘셉트','연출','상세 이미지']:['제품 탐색','사용 가이드','고객 지원']).map(x=>'<div>'+x+'</div>').join('')+'</div></div>';
+ act('PC',()=>$('.mock').classList.remove('phone'));act('Mobile',()=>$('.mock').classList.add('phone'));act('확대 ↗',()=>pop(art.innerHTML))
+ }else if(k===2){
+ if(i===0){
+ art.innerHTML='<small>비교 기능 데모 · 가상 모델</small><div class="demo"><div class="table"></div></div>';
+ const values=[['A',1.7,200],['B',3,240],['C',4,300]];
+ const table=art.querySelector('.table');
+ table.innerHTML='<span>모델</span>'+[0,1].map(j=>'<select aria-label="비교 모델 '+(j+1)+'">'+values.map(([m],k)=>'<option value="'+k+'" '+(k===j?'selected':'')+'>Model '+m+'</option>').join('')+'</select>').join('')+'<span>호퍼</span><b></b><b></b><span>소비전력</span><b></b><b></b>';
+ const update=()=>table.querySelectorAll('select').forEach((s,k)=>{let row=values[s.value],cells=table.querySelectorAll('b');cells[k].textContent=row[1]+' L';cells[k+2].textContent=row[2]+' W'});
+ table.onchange=update;update()
+ }else{
+ art.innerHTML='<small>레시피 검색 데모</small><input type="search" aria-label="재료" placeholder="사과 또는 당근" style="padding:14px;margin:16px 0"><div></div>';
+ const input=art.querySelector('input');input.oninput=()=>art.querySelector('div').textContent=['사과 당근 주스','사과 케일 주스','당근 오렌지 주스'].filter(x=>input.value.trim().split(/ +/).every(w=>x.includes(w))).join(' · ')||'검색 결과 없음';input.oninput()
+ }
+ act('데모 코드 보기',()=>{pop('<h3>데모 코드</h3><pre></pre>');$('#large pre').textContent=String(art.querySelector('.table')?.onchange||art.querySelector('input').oninput)})
+ }else if(k===3){
+ const scene=after=>'<svg viewBox="0 0 500 350"><rect width="500" height="350" fill="'+(after?'#454540':'#fff')+'"/>'+(after?'<circle cx="380" cy="90" r="115" fill="#9a9385"/><path d="M0 250H500V350H0Z" fill="#c9bda7"/><ellipse cx="290" cy="294" rx="125" ry="13" fill="#0004"/>':'')+'<rect x="194" y="62" width="112" height="123" rx="16" fill="#999"/><rect x="185" y="50" width="130" height="19" rx="8" fill="#161616"/><rect x="178" y="170" width="144" height="127" rx="22" fill="#242424"/><circle cx="250" cy="220" r="16" fill="none" stroke="white"/></svg>';
+ art.innerHTML='<small>배경 합성 원리 · 예시 도형</small><div class="split">'+scene(false)+scene(true)+'</div><input type="range" aria-label="전후 비교" value="50">원본　　　　　　　　 합성';
+ const bind=a=>{const r=a.querySelector('input');r.oninput=()=>a.querySelector('.split').style.setProperty('--pos',r.value+'%')};bind(art);act('확대 ↗',()=>{pop(art.innerHTML);$('#large input').value=art.querySelector('input').value;bind($('#large'))})
+ }else{
+ const slides=desc.split('\n\n');let at=0;
+ function slide(d){at=(at+d+slides.length)%slides.length;art.innerHTML='<small>프로젝트 요약　'+pad(at)+' / '+slides.length+'</small><div class="sheet"><h3>'+['Focus','Process','Findings'][at%3]+'</h3><p>'+slides[at]+'</p></div>'}
+ slide(0);act('← 이전',()=>slide(-1));act('다음 →',()=>slide(1));act('확대 ↗',()=>pop(art.innerHTML))
+ }
+ if(!detail.open)detail.showModal();detail.scrollTop=0;$('#exit').focus({preventScroll:true})
+}
+$('#extra button').onclick=()=>extra.close();
+for(const d of [extra,detail])d.onclick=e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}};
 
-        function chooseYear(year) {
-            let n = 0;
-            filters.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.year === year)));
-            links.forEach(a => {
-                a.hidden = year !== '전체' && yearOf(a) !== year;
-                if (a.hidden) return;
-                n++;
-                const number = a.querySelector('small');
-                if (number) number.textContent = String(n).padStart(2, '0');
-                a.style.setProperty('--i', n);
-            });
-            count.textContent = n + '개';
-            empty.hidden = n > 0;
-            empty.textContent = n ? '' : year + '년에 등록된 메뉴가 없습니다.';
-            menu.scrollTop = 0;
-            target = 0;
-        }
-        for (const year of ['전체', ...years]) {
-            const button = document.createElement('button');
-            button.type = 'button'; button.dataset.year = year; button.textContent = year;
-            button.onclick = () => chooseYear(year);
-            filters.insertBefore(button, count);
-        }
-        filters.hidden = false;
-        chooseYear('전체');
-    
 const notes=[['비교표에서 단위가 중요한 이유','한 제품은 1.7 L, 다른 제품은 2,000 mL로 표시하면 비교할 때마다 환산해야 합니다. 같은 행에는 같은 단위를 쓰고, 호퍼와 드럼 용량은 별도 행에 배치합니다.'],['AI 답변에서 무엇을 셀까?','브랜드가 답변에 등장한 횟수와 공식 사이트가 출처로 쓰인 횟수를 따로 셉니다. 두 수치를 나란히 보면 어떤 질문에서 공식 자료가 더 필요한지 살펴볼 수 있습니다.'],['사용법도 위치에 따라 달라진다','상세페이지에서는 구매 전에 사용 과정을 가늠할 수 있도록 핵심 단계만 보여줍니다. 이미 구매한 고객을 위한 안내에는 조립과 세척, 문제 해결까지 담습니다.']];
 notes.forEach(([title,body],i)=>{
 const a=document.createElement('article');
